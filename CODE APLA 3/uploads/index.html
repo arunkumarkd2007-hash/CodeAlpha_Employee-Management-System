@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Strength Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="analyzer-card" aria-labelledby="app-title">
+      <div class="top-bar">
+        <div>
+          <p class="eyebrow">Security Utility</p>
+          <h1 id="app-title">Password Strength Analyzer</h1>
+        </div>
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <span aria-hidden="true">◐</span>
+        </button>
+      </div>
+
+      <form class="password-panel" autocomplete="off">
+        <label for="passwordInput">Enter Password</label>
+        <div class="input-row">
+          <input
+            id="passwordInput"
+            type="password"
+            placeholder="Create or generate a secure password"
+            aria-describedby="strengthText breachStatus"
+          >
+          <button id="togglePassword" type="button">Show</button>
+        </div>
+      </form>
+
+      <div class="meter-block" aria-live="polite">
+        <div class="meter-meta">
+          <span id="strengthText">No password entered</span>
+          <span id="scoreText">0 / 6</span>
+        </div>
+        <div class="strength-meter" aria-hidden="true">
+          <div id="strengthBar"></div>
+        </div>
+      </div>
+
+      <div class="insights-grid">
+        <section class="panel">
+          <h2>Requirements</h2>
+          <ul class="checklist" id="requirementsList">
+            <li data-rule="length"><span></span>At least 8 characters</li>
+            <li data-rule="uppercase"><span></span>Contains uppercase letter</li>
+            <li data-rule="lowercase"><span></span>Contains lowercase letter</li>
+            <li data-rule="number"><span></span>Contains number</li>
+            <li data-rule="special"><span></span>Contains special character</li>
+          </ul>
+        </section>
+
+        <section class="panel">
+          <h2>Security Details</h2>
+          <dl class="stats-list">
+            <div>
+              <dt>Entropy</dt>
+              <dd id="entropyText">0 bits</dd>
+            </div>
+            <div>
+              <dt>Breach Check</dt>
+              <dd id="breachStatus">Waiting for input</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <section class="suggestions-panel" id="suggestionsPanel" hidden>
+        <h2>Stronger Suggestions</h2>
+        <ul id="suggestionsList"></ul>
+      </section>
+
+      <div class="action-row">
+        <button class="primary-button" id="generatePassword" type="button">Generate Strong Password</button>
+        <button class="secondary-button" id="copyPassword" type="button">Copy Password</button>
+      </div>
+
+      <p class="copy-status" id="copyStatus" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

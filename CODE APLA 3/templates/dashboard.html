@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Command Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0b0f19;
+            --card-bg: rgba(22, 30, 49, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --accent-pink: #d946ef;
+            --accent-cyan: #06b6d4;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: all 0.2s ease;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(217, 70, 239, 0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Top Header Styling */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2.5rem;
+        }
+
+        .logo-section h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #a5b4fc 0%, #f472b6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1.25rem;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .metric-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .metric-blue::before { background: var(--primary); }
+        .metric-pink::before { background: var(--accent-pink); }
+        .metric-cyan::before { background: var(--accent-cyan); }
+
+        .metric-title {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .metric-value {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        /* Search Section */
+        .search-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .search-form {
+            display: flex;
+            width: 100%;
+            gap: 0.75rem;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            padding: 0.85rem 1.25rem;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.85rem 1.75rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Interactive Table */
+        .table-container {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 2.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.4);
+            padding: 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        td {
+            padding: 1.25rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            font-size: 0.95rem;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .link-action {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .link-action:hover {
+            color: #818cf8;
+            text-decoration: underline;
+        }
+
+        .detail-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(99, 102, 241, 0.14);
+            border: 1px solid rgba(99, 102, 241, 0.35);
+            color: #a5b4fc;
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .detail-btn:hover {
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+        }
+
+        .notice {
+            border-radius: 14px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .notice-success {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6ee7b7;
+        }
+
+        .notice-error {
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+
+        .add-user-section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .add-user-section h2 {
+            font-size: 1.15rem;
+            margin-bottom: 1rem;
+        }
+
+        .add-user-form {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+            gap: 0.75rem;
+            align-items: end;
+        }
+
+        .field-group label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.45rem;
+            text-transform: uppercase;
+        }
+
+        .form-input {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            padding: 0.85rem 1rem;
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Upload Area styling */
+        .upload-section {
+            background: var(--card-bg);
+            border: 2px dashed rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .upload-section h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-section p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .file-input-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-right: 0.75rem;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+
+        .custom-file-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 0.75rem 1.5rem;
+            border-radius: 100px;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .custom-file-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .file-name {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .add-user-form {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+
+            .search-form,
+            .add-user-form {
+                grid-template-columns: 1fr;
+            }
+
+            .upload-section form {
+                display: grid;
+                gap: 1rem;
+            }
+        }
+
+        /* Footer styling */
+        footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4rem;
+        }
+
+        .pill-link {
+            background: rgba(220, 38, 38, 0.1);
+            border: 1px solid rgba(220, 38, 38, 0.2);
+            color: #ef4444;
+            padding: 0.4rem 1rem;
+            border-radius: 100px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .pill-link:hover {
+            background: rgba(220, 38, 38, 0.2);
+            color: #f87171;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header>
+            <div class="logo-section">
+                <h1>Command Center</h1>
+            </div>
+            <div class="user-pill">
+                <span class="user-dot"></span>
+                <span>{{ session['user'] }}</span>
+            </div>
+        </header>
+
+        {% if message %}
+        <div class="notice notice-success">{{ message }}</div>
+        {% endif %}
+
+        {% if error %}
+        <div class="notice notice-error">{{ error }}</div>
+        {% endif %}
+
+        <!-- Metric Summary Cards -->
+        <div class="metrics-grid">
+            <div class="metric-card metric-blue">
+                <div class="metric-title">Total Staff</div>
+                <div class="metric-value">{{ "%02d"|format(employees|length) }}</div>
+            </div>
+            <div class="metric-card metric-pink">
+                <div class="metric-title">System Status</div>
+                <div class="metric-value">Active</div>
+            </div>
+            <div class="metric-card metric-cyan">
+                <div class="metric-title">Security Level</div>
+                <div class="metric-value">Vulnerable</div>
+            </div>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-section">
+            <form action="/dashboard" method="GET" class="search-form">
+                <input type="text" name="search" class="search-input" placeholder="Search team members by name..." value="{{ search_query }}">
+                <button type="submit" class="btn">Filter</button>
+            </form>
+        </div>
+
+        <!-- Add User Details -->
+        <div class="add-user-section">
+            <h2>Add User Details</h2>
+            <form action="/employee/add" method="POST" class="add-user-form">
+                <div class="field-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" class="form-input" placeholder="Enter full name" required>
+                </div>
+                <div class="field-group">
+                    <label for="position">Role / Title</label>
+                    <input type="text" id="position" name="position" class="form-input" placeholder="Enter role" required>
+                </div>
+                <div class="field-group">
+                    <label for="salary">Salary</label>
+                    <input type="text" id="salary" name="salary" class="form-input" placeholder="Enter salary" required>
+                </div>
+                <div class="field-group">
+                    <label for="notes">Notes</label>
+                    <input type="text" id="notes" name="notes" class="form-input" placeholder="Optional notes">
+                </div>
+                <button type="submit" class="btn">Add User</button>
+            </form>
+        </div>
+
+        <!-- Main Employee Table -->
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Role / Title</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emp in employees %}
+                    <tr>
+                        <td>#0{{ emp[0] }}</td>
+                        <td><strong>{{ emp[1] }}</strong></td>
+                        <td>{{ emp[2] }}</td>
+                        <td><a href="/employee/{{ emp[0] }}" class="detail-btn">User Details</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Upload Document Container -->
+        <div class="upload-section">
+            <h3>Upload Verification Document</h3>
+            <p>Supported file formats for verification documentation: PNG, JPG, PDF</p>
+            <form action="/upload" method="POST" enctype="multipart/form-data">
+                <div class="file-input-wrapper">
+                    <label for="file" class="custom-file-btn">Choose File</label>
+                    <input type="file" id="file" name="file" required>
+                    <span id="file-name" class="file-name">No file selected</span>
+                </div>
+                <button type="submit" class="btn">Process Upload</button>
+            </form>
+        </div>
+
+        <footer>
+            <span>Enterprise Employee Portal v2.0</span>
+            <a href="/debug" class="pill-link">Access Debug Console</a>
+        </footer>
+    </div>
+    <script>
+        const fileInput = document.getElementById('file');
+        const fileName = document.getElementById('file-name');
+
+        fileInput.addEventListener('change', () => {
+            fileName.textContent = fileInput.files.length ? fileInput.files[0].name : 'No file selected';
+        });
+    </script>
+</body>
+</html>

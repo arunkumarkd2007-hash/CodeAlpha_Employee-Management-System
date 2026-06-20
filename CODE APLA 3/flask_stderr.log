@@ -1,0 +1,22 @@
+WARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.
+ * Running on http://127.0.0.1:5000
+Press CTRL+C to quit
+127.0.0.1 - - [20/Jun/2026 21:06:35] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [20/Jun/2026 21:06:35] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jun/2026 21:06:35] "POST /employee/add HTTP/1.1" 302 -
+127.0.0.1 - - [20/Jun/2026 21:06:43] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [20/Jun/2026 21:06:43] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jun/2026 21:06:43] "POST /upload HTTP/1.1" 302 -
+127.0.0.1 - - [20/Jun/2026 21:06:43] "GET /dashboard?message=File+app.py+uploaded+successfully. HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jun/2026 21:07:24] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jun/2026 21:08:46] "POST /employee/add HTTP/1.1" 302 -
+127.0.0.1 - - [20/Jun/2026 21:08:46] "GET /dashboard?message=User+details+added+successfully. HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jun/2026 21:08:51] "GET /employee/4 HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jun/2026 21:09:11] "POST /upload HTTP/1.1" 302 -
+127.0.0.1 - - [20/Jun/2026 21:09:11] "GET /dashboard?message=File+index.html+uploaded+successfully. HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jun/2026 21:09:21] "GET /debug HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jun/2026 21:10:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jun/2026 21:11:36] "POST /login HTTP/1.1" 302 -
+127.0.0.1 - - [20/Jun/2026 21:11:36] "GET /dashboard HTTP/1.1" 200 -
+127.0.0.1 - - [20/Jun/2026 21:12:17] "POST /employee/add HTTP/1.1" 302 -
+127.0.0.1 - - [20/Jun/2026 21:12:17] "GET /dashboard?message=User+details+added+successfully. HTTP/1.1" 200 -
